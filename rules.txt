@@ -1,0 +1,13 @@
+R1: IF has_nurs(very_crit) THEN pengasuhan_darurat
+R2: IF has_nurs(critical) THEN pengasuhan_darurat
+R3: IF has_nurs(improper) THEN pengasuhan_kurang
+R4: IF has_nurs(proper) AND parents(usual) THEN pengasuhan_memadai
+R5: IF finance(inconv) AND housing(critical) THEN keluarga_rentan
+R6: IF form(incomplete) AND children(more) THEN keluarga_rentan
+R7: IF form(complete) AND finance(convenient) AND housing(convenient) THEN keluarga_stabil
+R8: IF health(not_recom) THEN rekomendasi(not_recom)
+R9: IF pengasuhan_darurat AND keluarga_rentan AND health(priority) THEN rekomendasi(priority)
+R10: IF pengasuhan_darurat AND social(problematic) THEN rekomendasi(priority)
+R11: IF pengasuhan_kurang AND keluarga_rentan AND health(priority) THEN rekomendasi(priority)
+R12: IF pengasuhan_memadai AND keluarga_stabil AND health(recommended) THEN rekomendasi(recommended)
+
