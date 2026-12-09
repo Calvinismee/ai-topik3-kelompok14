@@ -1,7 +1,7 @@
 Akurasi Decision Tree ID3 (max_depth=5): 98.23%
 Total aturan bersih hasil pohon: 43 aturan
 
-=== 12 ATURAN KNOWLEDGE BASE TERPILIH (R1-R12) ===
+=== 15 ATURAN KNOWLEDGE BASE TERPILIH (R1-R15) ===
 R1: IF health(not_recom) THEN recommendation(not_recom) (cakupan=4320 data)
 R2: IF health(priority) THEN recommendation(priority) (cakupan=4320 data)
 R3: IF health(recommended) AND has_nurs(critical) THEN recommendation(priority) (cakupan=864 data)
@@ -10,10 +10,13 @@ R5: IF health(recommended) AND has_nurs(improper) AND parents(great_pret) THEN r
 R6: IF health(recommended) AND has_nurs(improper) AND parents(pretentious) THEN recommendation(priority) (cakupan=288 data)
 R7: IF health(recommended) AND has_nurs(less_proper) AND parents(great_pret) THEN recommendation(priority) (cakupan=288 data)
 R8: IF health(recommended) AND has_nurs(proper) AND parents(great_pret) THEN recommendation(priority) (cakupan=288 data)
-R9: IF health(recommended) AND has_nurs(improper) AND parents(usual) AND social(nonprob) AND housing(convenient) THEN recommendation(recommended) (cakupan=32 data)
-R10: IF health(recommended) AND has_nurs(improper) AND parents(usual) AND social(slightly_prob) AND housing(convenient) THEN recommendation(recommended) (cakupan=32 data)
-R11: IF health(recommended) AND has_nurs(less_proper) AND parents(pretentious) AND social(nonprob) AND housing(convenient) THEN recommendation(recommended) (cakupan=32 data)
-R12: IF health(recommended) AND has_nurs(less_proper) AND parents(pretentious) AND social(slightly_prob) AND housing(convenient) THEN recommendation(recommended) (cakupan=32 data)
+R9: IF health(recommended) AND has_nurs(improper) AND parents(usual) AND social(problematic) THEN recommendation(priority) (cakupan=96 data)
+R10: IF health(recommended) AND has_nurs(improper) AND parents(usual) AND social(nonprob) AND housing(convenient) THEN recommendation(recommended) (cakupan=32 data)
+R11: IF health(recommended) AND has_nurs(improper) AND parents(usual) AND social(slightly_prob) AND housing(convenient) THEN recommendation(recommended) (cakupan=32 data)
+R12: IF health(recommended) AND has_nurs(less_proper) AND parents(pretentious) AND social(nonprob) AND housing(convenient) THEN recommendation(recommended) (cakupan=32 data)
+R13: IF health(recommended) AND has_nurs(less_proper) AND parents(pretentious) AND social(slightly_prob) AND housing(convenient) THEN recommendation(recommended) (cakupan=32 data)
+R14: IF health(recommended) AND has_nurs(less_proper) AND parents(usual) AND social(nonprob) AND housing(convenient) THEN recommendation(recommended) (cakupan=32 data)
+R15: IF health(recommended) AND has_nurs(less_proper) AND parents(usual) AND social(slightly_prob) AND housing(convenient) THEN recommendation(recommended) (cakupan=32 data)
 
 === SELURUH 43 ATURAN BERSIH HASIL POHON ===
 R1: IF health(not_recom) THEN recommendation(not_recom) (cakupan=4320 data)
