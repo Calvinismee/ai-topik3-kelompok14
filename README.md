@@ -7,6 +7,39 @@ source venv/bin/activate
 pip install -r requirement.txt
 ```
 
+## Inference Engine
+
+`inference_engine.py` membaca aturan hasil ekstraksi pohon keputusan (bukan aturan manual) dan menjalankannya dengan forward chaining dan backward chaining. Hanya pustaka standar Python.
+
+```bash
+# tes engine (14 tes, tanpa network)
+python3 tests/test_inference_engine.py
+
+# jalankan notebook dari nol (butuh network untuk UCI dataset)
+jupyter nbconvert --to notebook --execute --inplace main.ipynb
+```
+
+```python
+import inference_engine as ie
+
+kb = [
+    "R1: IF health(not_recom) THEN recommendation(not_recom)",
+    "R3: IF health(recommended) AND has_nurs(critical) THEN recommendation(priority)",
+]
+facts = {"health": "recommended", "has_nurs": "critical"}
+
+trace = ie.forward_chain(facts, kb)
+print(trace["status"], trace["conclusions"])   # keputusan_tunggal [('recommendation', 'priority')]
+print("\n".join(ie.explain(trace)))
+
+proof = ie.backward_chain("recommendation(priority)", facts, kb)
+print(proof["terbukti"])                        # True
+```
+
+- `forward_chain(facts, kb, max_iterations=10)`: agenda loop, satu aturan menyala sekali, status `keputusan_tunggal`, `konflik`, atau `tidak_ada_keputusan`.
+- `backward_chain(goal, facts, kb)`: bukti dari tujuan ke fakta, plus daftar aturan yang dicoba.
+- `explain(trace)`: jejak per iterasi dalam teks Indonesia untuk laporan dan demo.
+
 ## System Architecture
 
 ```mermaid
