@@ -1,41 +1,4 @@
-## 1. Notasi & Kategori Output
-Mengacu pada `Laporan.pdf` Bagian 1.1 dan Bagian 2:
-* **Format Fakta Input:** `atribut(nilai)` — contoh: `health(recommended)`, `has_nurs(critical)`, `parents(usual)`.
-* **Format Aturan:** `IF <premis_1> AND <premis_2> ... THEN <konklusi>` (Horn Clause / Definite Clause).
-* **3 Kategori Keputusan Akhir:**
-  1. `rekomendasi(priority)` — Anak didahulukan karena urgensi pengasuhan, kondisi sosial, atau kerentanan keluarga.
-  2. `rekomendasi(recommended)` — Anak memenuhi syarat kelayakan dasar untuk jalur reguler.
-  3. `rekomendasi(not_recom)` — Anak tidak memenuhi syarat kesehatan dasar.
-
----
-
-## 2. Daftar 12 Aturan `IF–THEN` (Multi-Step Chaining)
-
-### Level 1: Aturan Fakta Input $\rightarrow$ Fakta Antara (*Intermediate Facts*)
-| ID | Aturan (`IF ... THEN ...`) | Penjelasan Singkat |
-| :-: | :--- | :--- |
-| **R1** | `IF has_nurs(very_crit) THEN pengasuhan_darurat` | Pengasuhan sangat kritis $\rightarrow$ status pengasuhan darurat. |
-| **R2** | `IF has_nurs(critical) THEN pengasuhan_darurat` | Pengasuhan kritis $\rightarrow$ status pengasuhan darurat. |
-| **R3** | `IF has_nurs(improper) THEN pengasuhan_kurang` | Pengasuhan tidak tepat $\rightarrow$ status pengasuhan kurang. |
-| **R4** | `IF has_nurs(proper) AND parents(usual) THEN pengasuhan_memadai` | Pengasuhan layak & orang tua normal $\rightarrow$ pengasuhan memadai. |
-| **R5** | `IF finance(inconv) AND housing(critical) THEN keluarga_rentan` | Finansial sulit & hunian kritis $\rightarrow$ keluarga rentan. |
-| **R6** | `IF form(incomplete) AND children(more) THEN keluarga_rentan` | Keluarga tidak lengkap & anak banyak $\rightarrow$ keluarga rentan. |
-| **R7** | `IF form(complete) AND finance(convenient) AND housing(convenient) THEN keluarga_stabil` | Keluarga lengkap, finansial & hunian baik $\rightarrow$ keluarga stabil. |
-
-### Level 2: Aturan Fakta Antara + Input $\rightarrow$ Keputusan Akhir
-| ID | Aturan (`IF ... THEN ...`) | Penjelasan Singkat |
-| :-: | :--- | :--- |
-| **R8** | `IF health(not_recom) THEN rekomendasi(not_recom)` | Kesehatan tidak memenuhi syarat $\rightarrow$ `not_recom`. |
-| **R9** | `IF pengasuhan_darurat AND keluarga_rentan AND health(priority) THEN rekomendasi(priority)` | Pengasuhan darurat, keluarga rentan, kesehatan prioritas $\rightarrow$ `priority`. |
-| **R10** | `IF pengasuhan_darurat AND social(problematic) THEN rekomendasi(priority)` | Pengasuhan darurat & kondisi sosial bermasalah $\rightarrow$ `priority`. |
-| **R11** | `IF pengasuhan_kurang AND keluarga_rentan AND health(priority) THEN rekomendasi(priority)` | Pengasuhan kurang, keluarga rentan, kesehatan prioritas $\rightarrow$ `priority`. |
-| **R12** | `IF pengasuhan_memadai AND keluarga_stabil AND health(recommended) THEN rekomendasi(recommended)` | Pengasuhan memadai, keluarga stabil, kesehatan baik $\rightarrow$ `recommended`. |
-
-> **Catatan Desain Konflik:** Aturan **R10** sengaja tidak memeriksa atribut `health`, sedangkan **R8** langsung memutuskan `not_recom` jika `health(not_recom)`. Hal ini disiapkan untuk menguji kemampuan sistem mendeteksi **konflik aturan** pada Kasus Uji 4.
-
----
-
-## 3. Rancangan 6 Kasus Uji (*Test Cases*)
+Rancangan 6 Kasus Uji (*Test Cases*)
 
 | Kasus | Jenis Pengujian | Fakta Input (8 Atribut UCI Nursery) | Jejak Aturan yang Menyala (*Expected Trace*) | Hasil Akhir yang Diharapkan |
 | :-: | :--- | :--- | :--- | :--- |
