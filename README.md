@@ -18,6 +18,31 @@ flowchart LR
     D --> E["Recommendation Output"]
 ```
 
+### Data Preprocess & EDA
+- Fetch the UCI Nursery dataset (`id=76`, 12,960 rows) via `ucimlrepo`.
+- Validate data integrity (shape, dtypes, missing values, duplicates, unique values, and `CLASS_MAP` coverage) and clean the dataset.
+- Map the 5 original classes (`not_recom`, `priority`, `spec_prior`, `recommend`, `very_recom`) into 3 target categories (`not_recom`, `priority`, `recommended`).
+- Analyze target class distribution (class imbalance), feature cardinality (`nunique`), feature–target crosstabs, and initial Information Gain with `matplotlib` plots.
+- Perform an 80:20 stratified train–test split to preserve minority-class (`recommended`) proportions.
+
+### Training & Evaluation ID3
+- Build a multi-way ID3 Decision Tree recursively using Entropy and Information Gain, then simplify redundant subtrees.
+- Compare `max_depth` values (1 to 8) across train/test accuracy, Macro F1, minority-class (`recommended`) F1, and leaf count.
+- Evaluate `max_depth=5` on the test set using accuracy, per-class precision/recall/F1-score, and a confusion matrix heatmap.
+- Retrain the final simplified ID3 tree (`max_depth=5`) on 100% of the cleaned dataset for rule extraction.
+
+### Knowledge Base (IF-THEN)
+- Traverse all Root-to-Leaf paths of the simplified final tree to extract clean `IF-THEN` rules (`all_kb`).
+- Select 15 representative rules (`1 not_recom`, `8 priority`, `6 recommended`) ranked by sample coverage (`selected_kb`).
+- Export the tree structure and extracted rules to `decision_tree_output.txt` and `rules_output.txt`.
+
+### Inference Engine & Query
+- Receive user input facts (`Query`) representing family and child attributes.
+- Match input facts against the `IF-THEN` Knowledge Base using rule-based reasoning (Forward / Backward Chaining).
+
+### Recommendation Output
+- Return the final nursery admission decision (`not_recom`, `priority`, or `recommended`) derived from the inference process.
+
 ## Dataset
 
 [UCI Nursery Dataset](https://archive.ics.uci.edu/dataset/76/nursery) (`id=76`, 12,960 instances, no missing values) — derived from a hierarchical decision model used to rank applications for nursery schools.
