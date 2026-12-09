@@ -1,0 +1,135 @@
+Total data dimuat : 12960 baris
+Distribusi 3 kelas target:
+target
+priority       8310
+not_recom      4320
+recommended     330
+
+=== STRUKTUR DECISION TREE ID3 (SETELAH PENYEDERHANAAN) ===
+[Split: health | IG=0.9445]
+  |-- health == not_recom:
+  |   -> recommendation(not_recom) [n=4320]
+  |-- health == priority:
+  |   -> recommendation(priority) [n=4320]
+  |-- health == recommended:
+  |   [Split: has_nurs | IG=0.0648]
+  |     |-- has_nurs == critical:
+  |     |   -> recommendation(priority) [n=864]
+  |     |-- has_nurs == improper:
+  |     |   [Split: parents | IG=0.1305]
+  |     |     |-- parents == great_pret:
+  |     |     |   -> recommendation(priority) [n=288]
+  |     |     |-- parents == pretentious:
+  |     |     |   -> recommendation(priority) [n=288]
+  |     |     |-- parents == usual:
+  |     |     |   [Split: social | IG=0.1576]
+  |     |     |     |-- social == nonprob:
+  |     |     |     |   [Split: housing | IG=0.2078]
+  |     |     |     |     |-- housing == convenient:
+  |     |     |     |     |   -> recommendation(recommended) [n=32]
+  |     |     |     |     |-- housing == critical:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |     |-- housing == less_conv:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |-- social == problematic:
+  |     |     |     |   -> recommendation(priority) [n=96]
+  |     |     |     |-- social == slightly_prob:
+  |     |     |     |   [Split: housing | IG=0.2078]
+  |     |     |     |     |-- housing == convenient:
+  |     |     |     |     |   -> recommendation(recommended) [n=32]
+  |     |     |     |     |-- housing == critical:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |     |-- housing == less_conv:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |-- has_nurs == less_proper:
+  |     |   [Split: parents | IG=0.099]
+  |     |     |-- parents == great_pret:
+  |     |     |   -> recommendation(priority) [n=288]
+  |     |     |-- parents == pretentious:
+  |     |     |   [Split: social | IG=0.1576]
+  |     |     |     |-- social == nonprob:
+  |     |     |     |   [Split: housing | IG=0.2078]
+  |     |     |     |     |-- housing == convenient:
+  |     |     |     |     |   -> recommendation(recommended) [n=32]
+  |     |     |     |     |-- housing == critical:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |     |-- housing == less_conv:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |-- social == problematic:
+  |     |     |     |   -> recommendation(priority) [n=96]
+  |     |     |     |-- social == slightly_prob:
+  |     |     |     |   [Split: housing | IG=0.2078]
+  |     |     |     |     |-- housing == convenient:
+  |     |     |     |     |   -> recommendation(recommended) [n=32]
+  |     |     |     |     |-- housing == critical:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |     |-- housing == less_conv:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |-- parents == usual:
+  |     |     |   [Split: social | IG=0.1576]
+  |     |     |     |-- social == nonprob:
+  |     |     |     |   [Split: housing | IG=0.2078]
+  |     |     |     |     |-- housing == convenient:
+  |     |     |     |     |   -> recommendation(recommended) [n=32]
+  |     |     |     |     |-- housing == critical:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |     |-- housing == less_conv:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |-- social == problematic:
+  |     |     |     |   -> recommendation(priority) [n=96]
+  |     |     |     |-- social == slightly_prob:
+  |     |     |     |   [Split: housing | IG=0.2078]
+  |     |     |     |     |-- housing == convenient:
+  |     |     |     |     |   -> recommendation(recommended) [n=32]
+  |     |     |     |     |-- housing == critical:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |     |-- housing == less_conv:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |-- has_nurs == proper:
+  |     |   [Split: parents | IG=0.099]
+  |     |     |-- parents == great_pret:
+  |     |     |   -> recommendation(priority) [n=288]
+  |     |     |-- parents == pretentious:
+  |     |     |   [Split: social | IG=0.1576]
+  |     |     |     |-- social == nonprob:
+  |     |     |     |   [Split: housing | IG=0.2078]
+  |     |     |     |     |-- housing == convenient:
+  |     |     |     |     |   -> recommendation(recommended) [n=32]
+  |     |     |     |     |-- housing == critical:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |     |-- housing == less_conv:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |-- social == problematic:
+  |     |     |     |   -> recommendation(priority) [n=96]
+  |     |     |     |-- social == slightly_prob:
+  |     |     |     |   [Split: housing | IG=0.2078]
+  |     |     |     |     |-- housing == convenient:
+  |     |     |     |     |   -> recommendation(recommended) [n=32]
+  |     |     |     |     |-- housing == critical:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |     |-- housing == less_conv:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |-- parents == usual:
+  |     |     |   [Split: social | IG=0.1576]
+  |     |     |     |-- social == nonprob:
+  |     |     |     |   [Split: housing | IG=0.2078]
+  |     |     |     |     |-- housing == convenient:
+  |     |     |     |     |   -> recommendation(recommended) [n=32]
+  |     |     |     |     |-- housing == critical:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |     |-- housing == less_conv:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |-- social == problematic:
+  |     |     |     |   -> recommendation(priority) [n=96]
+  |     |     |     |-- social == slightly_prob:
+  |     |     |     |   [Split: housing | IG=0.2078]
+  |     |     |     |     |-- housing == convenient:
+  |     |     |     |     |   -> recommendation(recommended) [n=32]
+  |     |     |     |     |-- housing == critical:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |     |     |     |-- housing == less_conv:
+  |     |     |     |     |   -> recommendation(priority) [n=32]
+  |     |-- has_nurs == very_crit:
+  |     |   -> recommendation(priority) [n=864]
+
+Akurasi Decision Tree (max_depth=5) pada dataset: 98.23%
