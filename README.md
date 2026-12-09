@@ -7,6 +7,17 @@ source venv/bin/activate
 pip install -r requirement.txt
 ```
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    A["Data Preprocess & EDA"] --> B["Training & Evaluation ID3"]
+    B --> C["Knowledge Base (IF-THEN)"]
+    C --> D["Inference Engine"]
+    F["Query"] --> D
+    D --> E["Recommendation Output"]
+```
+
 ## Dataset
 
 [UCI Nursery Dataset](https://archive.ics.uci.edu/dataset/76/nursery) (`id=76`, 12,960 instances, no missing values) — derived from a hierarchical decision model used to rank applications for nursery schools.
