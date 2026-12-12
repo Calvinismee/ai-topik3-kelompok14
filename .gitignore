@@ -1,1 +1,5 @@
-venv
+.venv/
+venv/
+venv_setup.log
+__pycache__/
+.claude/
